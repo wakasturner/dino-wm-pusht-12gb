@@ -1,0 +1,11 @@
+# the upstream clone, weights, datasets, caches and run outputs stay out of the repo
+dino_wm/
+data/
+results/runs/
+envs/
+__pycache__/
+*.pyc
+*.pth
+*.npz
+*.npy
+*.zip

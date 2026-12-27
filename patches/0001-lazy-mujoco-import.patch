@@ -1,0 +1,55 @@
+diff --git a/env/__init__.py b/env/__init__.py
+index 91d1d27..454ba3a 100644
+--- a/env/__init__.py
++++ b/env/__init__.py
+@@ -1,24 +1,36 @@
+ from gym.envs.registration import register
+-from .pointmaze import U_MAZE
++# --- plannability patch (0001): make the mujoco-backed pointmaze import lazy so
++# non-mujoco envs (PushT) import without mujoco210 installed. See
++# plannability/notes/install_gotchas.md G9/G10. Upstream unconditionally does
++# `from .pointmaze import U_MAZE`, which pulls in mujoco_py at package import. ---
++try:
++    from .pointmaze import U_MAZE
++    _HAS_MUJOCO = True
++except Exception as _e:  # mujoco_py / mujoco210 missing
++    _HAS_MUJOCO = False
++    import warnings
++    warnings.warn(f"[plannability] mujoco-backed envs disabled ({_e!r}); "
++                  f"non-mujoco envs (pusht) still available")
+ register(
+     id="pusht",
+     entry_point="env.pusht.pusht_wrapper:PushTWrapper",
+     max_episode_steps=300,
+     reward_threshold=1.0,
+ )
+-register(
+-    id='point_maze',
+-    entry_point='env.pointmaze:PointMazeWrapper',
+-    max_episode_steps=300,
+-    kwargs={
+-        'maze_spec':U_MAZE,
+-        'reward_type':'sparse',
+-        'reset_target': False,
+-        'ref_min_score': 23.85,
+-        'ref_max_score': 161.86,
+-        'dataset_url':'http://rail.eecs.berkeley.edu/datasets/offline_rl/maze2d/maze2d-umaze-sparse-v1.hdf5'
+-    }
+-)
++if _HAS_MUJOCO:
++    register(
++        id='point_maze',
++        entry_point='env.pointmaze:PointMazeWrapper',
++        max_episode_steps=300,
++        kwargs={
++            'maze_spec':U_MAZE,
++            'reward_type':'sparse',
++            'reset_target': False,
++            'ref_min_score': 23.85,
++            'ref_max_score': 161.86,
++            'dataset_url':'http://rail.eecs.berkeley.edu/datasets/offline_rl/maze2d/maze2d-umaze-sparse-v1.hdf5'
++        }
++    )
+ register(
+     id="wall",
+     entry_point="env.wall.wall_env_wrapper:WallEnvWrapper",

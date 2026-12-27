@@ -1,0 +1,845 @@
+[
+ {
+  "model": "published weights",
+  "n": 30,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "lenient": {
+   "success": 28,
+   "rate": 0.933,
+   "wilson95": [
+    0.787,
+    0.982
+   ],
+   "after_round": [
+    28,
+    28,
+    28
+   ],
+   "failed_seeds": [
+    2,
+    9
+   ],
+   "median_final_dist": 36.7,
+   "median_wall_s": 38.0,
+   "total_wall_s": 2177
+  },
+  "strict": {
+   "success": 28,
+   "rate": 0.933,
+   "wilson95": [
+    0.787,
+    0.982
+   ],
+   "after_round": [
+    28,
+    28,
+    28
+   ],
+   "failed_seeds": [
+    2,
+    9
+   ],
+   "median_final_dist": 17.3,
+   "median_wall_s": 175.0,
+   "total_wall_s": 5905
+  },
+  "lenient_only_seeds": [],
+  "strict_only_seeds": [],
+  "mcnemar_p": 1.0,
+  "outcome_changed_wilson95": [
+   0.0,
+   0.114
+  ],
+  "stop_steps": {
+   "by_seed": [
+    [
+     1,
+     1,
+     3
+    ],
+    [
+     3,
+     1,
+     2
+    ],
+    [
+     4,
+     1,
+     5
+    ],
+    [
+     5,
+     1,
+     5
+    ],
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     1,
+     4
+    ],
+    [
+     8,
+     1,
+     6
+    ],
+    [
+     10,
+     1,
+     11
+    ],
+    [
+     11,
+     1,
+     5
+    ],
+    [
+     12,
+     1,
+     3
+    ],
+    [
+     13,
+     1,
+     3
+    ],
+    [
+     14,
+     1,
+     4
+    ],
+    [
+     15,
+     1,
+     5
+    ],
+    [
+     16,
+     1,
+     4
+    ],
+    [
+     17,
+     1,
+     9
+    ],
+    [
+     18,
+     1,
+     6
+    ],
+    [
+     19,
+     1,
+     4
+    ],
+    [
+     20,
+     1,
+     5
+    ],
+    [
+     21,
+     1,
+     19
+    ],
+    [
+     22,
+     1,
+     6
+    ],
+    [
+     23,
+     1,
+     3
+    ],
+    [
+     24,
+     1,
+     3
+    ],
+    [
+     25,
+     1,
+     6
+    ],
+    [
+     26,
+     1,
+     3
+    ],
+    [
+     27,
+     1,
+     5
+    ],
+    [
+     28,
+     1,
+     8
+    ],
+    [
+     29,
+     1,
+     4
+    ],
+    [
+     30,
+     1,
+     1
+    ]
+   ],
+   "median": 4.5,
+   "min": 1,
+   "max": 19,
+   "bins": {
+    "1-3": 9,
+    "4-6": 15,
+    "7-10": 2,
+    "11-20": 2,
+    "21-30": 0
+   },
+   "solved_in_round": [
+    28,
+    0,
+    0
+   ]
+  },
+  "lenient_passed_check_but_failed_judgement": [],
+  "wm_chunks": {
+   "lenient": [
+    "128"
+   ],
+   "strict": [
+    "128"
+   ]
+  },
+  "checks": {
+   "start, goal and images identical under both rules": true,
+   "no STRICT success in round 1 without a LENIENT success in round 1": true,
+   "episodes in which LENIENT never stopped early have the same outcome after every round under STRICT": true,
+   "same loss and mean plan at every CEM step until LENIENT stops": true
+  },
+  "checks_detail": {
+   "never_stopped_early": [
+    2,
+    9
+   ],
+   "never_stopped_early_max_dist_diff": 0.0,
+   "shared_path_seeds": 30,
+   "shared_path_steps": 325
+  }
+ },
+ {
+  "model": "m3_dinov2_bf16_s0",
+  "n": 30,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "lenient": {
+   "success": 28,
+   "rate": 0.933,
+   "wilson95": [
+    0.787,
+    0.982
+   ],
+   "after_round": [
+    24,
+    26,
+    28
+   ],
+   "failed_seeds": [
+    2,
+    9
+   ],
+   "median_final_dist": 28.4,
+   "median_wall_s": 39.5,
+   "total_wall_s": 2937
+  },
+  "strict": {
+   "success": 24,
+   "rate": 0.8,
+   "wilson95": [
+    0.627,
+    0.905
+   ],
+   "after_round": [
+    21,
+    23,
+    24
+   ],
+   "failed_seeds": [
+    2,
+    6,
+    8,
+    9,
+    10,
+    22
+   ],
+   "median_final_dist": 25.1,
+   "median_wall_s": 174.0,
+   "total_wall_s": 7864
+  },
+  "lenient_only_seeds": [
+   6,
+   8,
+   10,
+   22
+  ],
+  "strict_only_seeds": [],
+  "mcnemar_p": 0.125,
+  "outcome_changed_wilson95": [
+   0.053,
+   0.297
+  ],
+  "stop_steps": {
+   "by_seed": [
+    [
+     1,
+     1,
+     5
+    ],
+    [
+     3,
+     1,
+     5
+    ],
+    [
+     4,
+     1,
+     8
+    ],
+    [
+     5,
+     1,
+     5
+    ],
+    [
+     6,
+     1,
+     7
+    ],
+    [
+     7,
+     1,
+     6
+    ],
+    [
+     8,
+     1,
+     6
+    ],
+    [
+     10,
+     2,
+     4
+    ],
+    [
+     11,
+     1,
+     7
+    ],
+    [
+     12,
+     1,
+     4
+    ],
+    [
+     13,
+     1,
+     3
+    ],
+    [
+     14,
+     1,
+     4
+    ],
+    [
+     15,
+     1,
+     4
+    ],
+    [
+     16,
+     1,
+     2
+    ],
+    [
+     17,
+     1,
+     10
+    ],
+    [
+     18,
+     1,
+     5
+    ],
+    [
+     19,
+     1,
+     4
+    ],
+    [
+     20,
+     2,
+     6
+    ],
+    [
+     21,
+     3,
+     1
+    ],
+    [
+     22,
+     3,
+     3
+    ],
+    [
+     23,
+     1,
+     4
+    ],
+    [
+     24,
+     1,
+     7
+    ],
+    [
+     25,
+     1,
+     8
+    ],
+    [
+     26,
+     1,
+     3
+    ],
+    [
+     27,
+     1,
+     5
+    ],
+    [
+     28,
+     1,
+     7
+    ],
+    [
+     29,
+     1,
+     5
+    ],
+    [
+     30,
+     1,
+     1
+    ]
+   ],
+   "median": 5.0,
+   "min": 1,
+   "max": 10,
+   "bins": {
+    "1-3": 6,
+    "4-6": 15,
+    "7-10": 7,
+    "11-20": 0,
+    "21-30": 0
+   },
+   "solved_in_round": [
+    24,
+    2,
+    2
+   ]
+  },
+  "lenient_passed_check_but_failed_judgement": [
+   [
+    21,
+    2,
+    7
+   ]
+  ],
+  "wm_chunks": {
+   "lenient": [
+    "None"
+   ],
+   "strict": [
+    "128"
+   ]
+  },
+  "checks": {
+   "start, goal and images identical under both rules": true,
+   "no STRICT success in round 1 without a LENIENT success in round 1": true,
+   "episodes in which LENIENT never stopped early have the same outcome after every round under STRICT": true,
+   "same loss and mean plan at every CEM step until LENIENT stops": null
+  },
+  "checks_detail": {
+   "never_stopped_early": [
+    2,
+    9
+   ],
+   "never_stopped_early_max_dist_diff": 0.0,
+   "shared_path_seeds": 0,
+   "shared_path_steps": 0
+  }
+ },
+ {
+  "model": "m5_dinov2_bf16_n2048",
+  "n": 10,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "lenient": {
+   "success": 6,
+   "rate": 0.6,
+   "wilson95": [
+    0.313,
+    0.832
+   ],
+   "after_round": [
+    5,
+    6,
+    6
+   ],
+   "failed_seeds": [
+    2,
+    5,
+    9,
+    10
+   ],
+   "median_final_dist": 25.3,
+   "median_wall_s": 367.5,
+   "total_wall_s": 5670
+  },
+  "strict": {
+   "success": 4,
+   "rate": 0.4,
+   "wilson95": [
+    0.168,
+    0.687
+   ],
+   "after_round": [
+    3,
+    4,
+    4
+   ],
+   "failed_seeds": [
+    2,
+    5,
+    6,
+    8,
+    9,
+    10
+   ],
+   "median_final_dist": 26.1,
+   "median_wall_s": 503.0,
+   "total_wall_s": 3879
+  },
+  "lenient_only_seeds": [
+   6,
+   8
+  ],
+  "strict_only_seeds": [],
+  "mcnemar_p": 0.5,
+  "outcome_changed_wilson95": [
+   0.057,
+   0.51
+  ],
+  "stop_steps": {
+   "by_seed": [
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     3,
+     1,
+     17
+    ],
+    [
+     4,
+     1,
+     18
+    ],
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     1,
+     4
+    ],
+    [
+     8,
+     2,
+     9
+    ]
+   ],
+   "median": 6.5,
+   "min": 2,
+   "max": 18,
+   "bins": {
+    "1-3": 2,
+    "4-6": 1,
+    "7-10": 1,
+    "11-20": 2,
+    "21-30": 0
+   },
+   "solved_in_round": [
+    5,
+    1,
+    0
+   ]
+  },
+  "lenient_passed_check_but_failed_judgement": [],
+  "wm_chunks": {
+   "lenient": [
+    "None"
+   ],
+   "strict": [
+    "128"
+   ]
+  },
+  "checks": {
+   "start, goal and images identical under both rules": true,
+   "no STRICT success in round 1 without a LENIENT success in round 1": true,
+   "episodes in which LENIENT never stopped early have the same outcome after every round under STRICT": true,
+   "same loss and mean plan at every CEM step until LENIENT stops": null
+  },
+  "checks_detail": {
+   "never_stopped_early": [
+    2,
+    5,
+    9,
+    10
+   ],
+   "never_stopped_early_max_dist_diff": 0.0,
+   "shared_path_seeds": 0,
+   "shared_path_steps": 0
+  }
+ },
+ {
+  "model": "m5_siglip_bf16_n2048",
+  "n": 10,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "lenient": {
+   "success": 4,
+   "rate": 0.4,
+   "wilson95": [
+    0.168,
+    0.687
+   ],
+   "after_round": [
+    3,
+    3,
+    4
+   ],
+   "failed_seeds": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    9
+   ],
+   "median_final_dist": 53.0,
+   "median_wall_s": 1245.0,
+   "total_wall_s": 8974
+  },
+  "strict": {
+   "success": 3,
+   "rate": 0.3,
+   "wilson95": [
+    0.108,
+    0.603
+   ],
+   "after_round": [
+    1,
+    2,
+    3
+   ],
+   "failed_seeds": [
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    10
+   ],
+   "median_final_dist": 61.8,
+   "median_wall_s": 545.5,
+   "total_wall_s": 4918
+  },
+  "lenient_only_seeds": [
+   3,
+   10
+  ],
+  "strict_only_seeds": [
+   1
+  ],
+  "mcnemar_p": 1.0,
+  "outcome_changed_wilson95": [
+   0.108,
+   0.603
+  ],
+  "stop_steps": {
+   "by_seed": [
+    [
+     3,
+     3,
+     23
+    ],
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     1,
+     4
+    ],
+    [
+     10,
+     1,
+     10
+    ]
+   ],
+   "median": 7.0,
+   "min": 2,
+   "max": 23,
+   "bins": {
+    "1-3": 1,
+    "4-6": 1,
+    "7-10": 1,
+    "11-20": 0,
+    "21-30": 1
+   },
+   "solved_in_round": [
+    3,
+    0,
+    1
+   ]
+  },
+  "lenient_passed_check_but_failed_judgement": [
+   [
+    1,
+    3,
+    13
+   ]
+  ],
+  "wm_chunks": {
+   "lenient": [
+    "None"
+   ],
+   "strict": [
+    "128"
+   ]
+  },
+  "checks": {
+   "start, goal and images identical under both rules": true,
+   "no STRICT success in round 1 without a LENIENT success in round 1": true,
+   "episodes in which LENIENT never stopped early have the same outcome after every round under STRICT": true,
+   "same loss and mean plan at every CEM step until LENIENT stops": null
+  },
+  "checks_detail": {
+   "never_stopped_early": [
+    2,
+    4,
+    5,
+    8,
+    9
+   ],
+   "never_stopped_early_max_dist_diff": 0.55574,
+   "shared_path_seeds": 0,
+   "shared_path_steps": 0
+  }
+ }
+]

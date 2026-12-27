@@ -1,0 +1,17 @@
+diff --git a/models/dino.py b/models/dino.py
+index b2bc85e..3a51533 100644
+--- a/models/dino.py
++++ b/models/dino.py
+@@ -7,7 +7,11 @@ class DinoV2Encoder(nn.Module):
+     def __init__(self, name, feature_key):
+         super().__init__()
+         self.name = name
+-        self.base_model = torch.hub.load("facebookresearch/dinov2", name)
++        # plannability patch (0002): pin dinov2 to commit 81b2b64 (2023-08-31).
++        # dinov2 main HEAD (>=12592a9, 2025-06) uses `X | None` annotations that
++        # break under the pinned Python 3.9. 81b2b64 is the last import-chain-
++        # compatible state and matches the DINO-WM era. See install_gotchas.md G11.
++        self.base_model = torch.hub.load("facebookresearch/dinov2:81b2b64", name)
+         self.feature_key = feature_key
+         self.emb_dim = self.base_model.num_features
+         if feature_key == "x_norm_patchtokens":

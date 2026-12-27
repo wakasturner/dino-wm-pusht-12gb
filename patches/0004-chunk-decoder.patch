@@ -1,0 +1,27 @@
+diff --git a/models/visual_world_model.py b/models/visual_world_model.py
+index 40bc298..1a48290 100644
+--- a/models/visual_world_model.py
++++ b/models/visual_world_model.py
+@@ -161,7 +161,21 @@ class VWorldModel(nn.Module):
+         output: obs: (b, num_frames, 3, img_size, img_size)
+         """
+         b, num_frames, num_patches, emb_dim = z_obs["visual"].shape
+-        visual, diff = self.decoder(z_obs["visual"])  # (b*num_frames, 3, 224, 224)
++        # plannability patch (0004): decode in chunks over the batch to fit 16 GB.
++        # Decoding is visualization-only (success rate is computed from env state,
++        # not decoded images) and each item is independent -> chunked output is
++        # identical. Chunk size via PLAN_DECODE_CHUNK (default 8; 0 -> all at once).
++        # See plannability/notes/install_gotchas.md G13.
++        import os as _os
++        _dchunk = int(_os.environ.get("PLAN_DECODE_CHUNK", "8"))
++        if 0 < _dchunk < b:
++            _parts, diff = [], None
++            for _s in range(0, b, _dchunk):
++                _v, diff = self.decoder(z_obs["visual"][_s:_s + _dchunk])
++                _parts.append(_v)
++            visual = torch.cat(_parts, dim=0)
++        else:
++            visual, diff = self.decoder(z_obs["visual"])  # (b*num_frames, 3, 224, 224)
+         visual = rearrange(visual, "(b t) c h w -> b t c h w", t=num_frames)
+         obs = {
+             "visual": visual,

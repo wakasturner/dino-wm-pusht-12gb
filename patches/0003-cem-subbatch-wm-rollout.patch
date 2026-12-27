@@ -1,0 +1,50 @@
+diff --git a/planning/cem.py b/planning/cem.py
+index 279486a..5d24729 100644
+--- a/planning/cem.py
++++ b/planning/cem.py
+@@ -1,3 +1,4 @@
++import os
+ import torch
+ import numpy as np
+ from einops import rearrange, repeat
+@@ -104,13 +105,33 @@ class CEMPlanner(BasePlanner):
+                     + mu[traj]
+                 )
+                 action[0] = mu[traj]  # optional: make the first one mu itself
+-                with torch.no_grad():
+-                    i_z_obses, i_zs = self.wm.rollout(
+-                        obs_0=cur_trans_obs_0,
+-                        act=action,
+-                    )
+-
+-                loss = self.objective_fn(i_z_obses, cur_z_obs_g)
++                # plannability patch (0003): run the CEM sample population through
++                # the world model in chunks to fit a 16 GB GPU. Samples are
++                # independent and everything is under no_grad, so chunked loss is
++                # numerically identical to the single-batch version; only peak VRAM
++                # changes. Chunk size via PLAN_WM_CHUNK (default 64; 0/absent -> all).
++                # See plannability/notes/install_gotchas.md G12.
++                _chunk = int(os.environ.get("PLAN_WM_CHUNK", "64"))
++                if _chunk <= 0 or _chunk >= self.num_samples:
++                    with torch.no_grad():
++                        i_z_obses, i_zs = self.wm.rollout(
++                            obs_0=cur_trans_obs_0,
++                            act=action,
++                        )
++                    loss = self.objective_fn(i_z_obses, cur_z_obs_g)
++                else:
++                    _loss_parts = []
++                    with torch.no_grad():
++                        for _s in range(0, self.num_samples, _chunk):
++                            _e = min(_s + _chunk, self.num_samples)
++                            _obs0_c = {k: v[_s:_e] for k, v in cur_trans_obs_0.items()}
++                            _zg_c = {k: v[_s:_e] for k, v in cur_z_obs_g.items()}
++                            _iz, _ = self.wm.rollout(
++                                obs_0=_obs0_c,
++                                act=action[_s:_e],
++                            )
++                            _loss_parts.append(self.objective_fn(_iz, _zg_c))
++                    loss = torch.cat(_loss_parts, dim=0)
+                 topk_idx = torch.argsort(loss)[: self.topk]
+                 topk_action = action[topk_idx]
+                 losses.append(loss[topk_idx[0]].item())
