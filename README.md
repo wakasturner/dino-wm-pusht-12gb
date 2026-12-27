@@ -122,6 +122,28 @@ This runs LENIENT and STRICT for the published weights and writes the comparison
 `results/runs/protocol_gap/`. It keeps running if you close the terminal. To score any other checkpoint STRICT, set
 `PLAN_CEM_CHECK=0` and call `scripts/eval_pusht_perep.sh`.
 
+## Evaluate our own predictors
+
+Our four checkpoints are attached to the
+[v1.0 release](https://github.com/wakasturner/dino-wm-pusht-12gb/releases/tag/v1.0), about 85 MB each. For the main one:
+
+```bash
+source scripts/paths.sh
+wget -c -P "$PLAN_DATA_ROOT/downloads" https://github.com/wakasturner/dino-wm-pusht-12gb/releases/download/v1.0/m3_dinov2_bf16_s0.zip
+(cd "$PLAN_DATA_ROOT/downloads" && sha256sum -c --ignore-missing "$REPO_ROOT/env/checkpoints.sha256")
+unzip -q "$PLAN_DATA_ROOT/downloads/m3_dinov2_bf16_s0.zip" -d "$PLAN_CKPT_BASE"
+scripts/launch_detached.sh results/runs/m3.log scripts/run_protocol_gap.sh m3_dinov2_bf16_s0
+```
+
+That takes about three hours for both rules. Then compare with ours:
+
+```bash
+python scripts/check_against_reference.py results/runs/m3_dinov2_bf16_s0_strict --rule STRICT --model m3_dinov2_bf16_s0
+```
+
+The others are `m3_dinov2_fp32_s0`, `m5_dinov2_bf16_n2048` and `m5_siglip_bf16_n2048`. The two `m5` models were evaluated on
+seeds 1 to 10 (`SEEDS="1 2 3 4 5 6 7 8 9 10"`). The SigLIP one needs its own environment, see [below](#siglip-environment).
+
 ## How our eval differs from upstream's defaults
 
 | | upstream's PushT config | here |
@@ -141,7 +163,7 @@ Everything else is upstream's: the planner, its settings, the success criterion,
 - We never ran a batched eval. STRICT shows what happens when the early stop does not fire; it is not a measured batch.
 - The training scripts were used on the 16 GB card and have not been run again on the 12 GB card.
 - Training from cached features needs disk space: about 328 GiB for DINOv2 on the full PushT training set.
-- Our own checkpoints are not included.
+- Retraining our predictors gives similar models, not bit-identical ones. For our exact numbers use the released checkpoints.
 
 ## Paths
 
@@ -171,6 +193,8 @@ Everything large lives in `data/` in this repo unless you set these. `scripts/ha
 | `scripts/verify_cache.py`, `val_loss_ckpt.py`, `test_fast_attention.py` | checks of the training path |
 | `env/` | installed package versions |
 
+### SigLIP environment
+
 The SigLIP arm needs newer `transformers` in a second environment on top of the first:
 
 ```bash
@@ -179,7 +203,8 @@ envs/dino_wm_siglip/bin/python -m pip install transformers==4.44.2 tokenizers==0
 ```
 
 Then set `PLAN_PYTHON=$PWD/envs/dino_wm_siglip/bin/python`. Its weights are
-[google/siglip-base-patch16-224](https://huggingface.co/google/siglip-base-patch16-224) at revision `7fd15f06`.
+[google/siglip-base-patch16-224](https://huggingface.co/google/siglip-base-patch16-224) at revision `7fd15f06`;
+put `config.json` and `model.safetensors` in `$PLAN_DATA_ROOT/weights/siglip-base-patch16-224/`.
 
 ## License and credits
 

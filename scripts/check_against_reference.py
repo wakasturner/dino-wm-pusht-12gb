@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-"""Compare a run of the published weights with ours, episode by episode.
+"""Compare a run of the published weights, or of one of our checkpoints, with our results, episode by episode.
 
-  python scripts/check_against_reference.py <run_dir> [--rule LENIENT|STRICT]
+  python scripts/check_against_reference.py <run_dir> [--rule LENIENT|STRICT] [--model m3_dinov2_bf16_s0]
 
 <run_dir> is an output folder of eval_pusht_perep.sh; the reference is results/protocol_gap/episodes.csv. Two different
 GPU models gave us the same outcomes, but a third may not: small numeric differences can change single episodes."""
@@ -16,10 +16,11 @@ from compare_protocols import load_run  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("run_dir")
 ap.add_argument("--rule", choices=["LENIENT", "STRICT"], default="LENIENT")
+ap.add_argument("--model", default="published weights", help="name in the reference file")
 args = ap.parse_args()
 k = args.rule.lower()
 ref_file = Path(__file__).resolve().parents[1] / "results" / "protocol_gap" / "episodes.csv"
-ref = {int(r["seed"]): r for r in csv.DictReader(open(ref_file)) if r["model"] == "published weights"}
+ref = {int(r["seed"]): r for r in csv.DictReader(open(ref_file)) if r["model"] == args.model}
 run = load_run(Path(args.run_dir), args.rule)
 seeds = sorted(run.keys() & ref.keys())
 if not seeds:
