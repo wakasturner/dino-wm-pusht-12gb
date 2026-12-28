@@ -5,9 +5,8 @@ repo has three things built around its PushT planning eval:
 
 1. **A measurement.** DINO-WM's planner stops searching as soon as its current plan works in the real simulator, provided
    every episode in the batch succeeds. When episodes are evaluated one at a time, this could raise the success rate.
-   It
-   did not for the published weights (28 of 30 with and without the stop), but it did for a predictor we trained ourselves
-   (28 with, 24 without). See [NOTE_eval_protocol.md](NOTE_eval_protocol.md).
+   It did not for the published weights (28 of 30 with and without the stop), but it did for the two full-data predictors we
+   trained ourselves (28 with and 24 without, 26 with and 23 without). See [NOTE_eval_protocol.md](NOTE_eval_protocol.md).
 2. **A way to run the eval on one 12 or 16 GB GPU:** four small patches, a runner that evaluates one episode at a time,
    and our result for every episode to check yours against.
 3. **A second route to the predictor:** encode the dataset once, train upstream's predictor from the cached features, and
@@ -25,8 +24,9 @@ STRICT is the same with the early stop switched off.
 |---|---|---|---|
 | published weights | 28/30 = 0.93 [0.79, 0.98] | 28/30 = 0.93 [0.79, 0.98] | none |
 | our predictor (`m3_dinov2_bf16_s0`) | 28/30 = 0.93 [0.79, 0.98] | 24/30 = 0.80 [0.63, 0.91] | seeds 6, 8, 10, 22 |
+| the same, trained in fp32 (`m3_dinov2_fp32_s0`) | 26/30 = 0.87 [0.70, 0.95] | 23/30 = 0.77 [0.59, 0.88] | seeds 6, 13, 25 |
 
-Brackets are 95 % Wilson intervals. The drop from 28 to 24 is not statistically significant (exact McNemar p = 0.125).
+Brackets are 95 % Wilson intervals. Neither drop is statistically significant (exact McNemar p = 0.125 and 0.25).
 
 More results, including the retrained predictors and what each run cost, are in [RESULTS.md](RESULTS.md).
 

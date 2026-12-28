@@ -11,22 +11,26 @@ seeds 1 to 30 (1 to 10 where stated). The same seed is the same start and goal f
 - **LENIENT:** upstream's code as it is. CEM stops at the first step whose plan works in the simulator.
 - **STRICT:** that check is off. Each MPC round is judged only on the plan CEM returns after all 30 steps.
 
-## 1. LENIENT vs STRICT (2026-12-26 and 27)
+## 1. LENIENT vs STRICT (2026-12-26 to 28)
 
 | model | episodes | LENIENT | STRICT | solved only LENIENT | solved only STRICT | McNemar p |
 |---|---|---|---|---|---|---|
 | published weights | 30 | 28 = 0.93 [0.79, 0.98] | 28 = 0.93 [0.79, 0.98] | none | none | 1 |
 | ours, `m3_dinov2_bf16_s0` | 30 | 28 = 0.93 [0.79, 0.98] | 24 = 0.80 [0.63, 0.91] | 6, 8, 10, 22 | none | 0.125 |
+| ours, `m3_dinov2_fp32_s0` | 30 | 26 = 0.87 [0.70, 0.95] | 23 = 0.77 [0.59, 0.88] | 6, 13, 25 | none | 0.25 |
 | ours, small DINOv2 (`m5_dinov2_bf16_n2048`) | 10 | 6 = 0.60 [0.31, 0.83] | 4 = 0.40 [0.17, 0.69] | 6, 8 | none | 0.5 |
 | ours, small SigLIP (`m5_siglip_bf16_n2048`) | 10 | 4 = 0.40 [0.17, 0.69] | 3 = 0.30 [0.11, 0.60] | 3, 10 | 1 | 1 |
 
-Brackets are 95 % Wilson intervals; numbers in the "only" columns are seeds. The LENIENT runs of the two small models are
+Brackets are 95 % Wilson intervals; numbers in the "only" columns are seeds. The LENIENT runs of the fp32 model and the two small models are
 from the 16 GB card, everything else from the 12 GB card.
 
-- The early stop changes nothing for the published weights. It adds four successes for our own predictor.
-- Under STRICT our predictor solves four episodes fewer than the published weights and none more (paired exact McNemar
-  p = 0.125). Under LENIENT the two are the same on every episode.
-- Episodes solved after round 1 / 2 / 3 under STRICT: published 28 / 28 / 28, `m3_dinov2_bf16_s0` 21 / 23 / 24.
+- The early stop changes nothing for the published weights. It adds four successes for our bf16 predictor
+  and three for the fp32 one.
+- Under STRICT our bf16 predictor solves four episodes fewer than the published weights and none more (paired exact McNemar
+  p = 0.125). Under LENIENT the two are the same on every episode. The fp32 predictor solves five fewer and none more
+  (p = 0.0625); under LENIENT two fewer (p = 0.5).
+- Episodes solved after round 1 / 2 / 3 under STRICT: published 28 / 28 / 28, `m3_dinov2_bf16_s0` 21 / 23 / 24,
+  `m3_dinov2_fp32_s0` 18 / 22 / 23.
 
 ![Which CEM steps had a working plan](results/protocol_gap/plans_by_step.png)
 
@@ -45,7 +49,8 @@ checkpoint (2 epochs). Evaluated with upstream's `plan.py`.
 | ours, fp32 (`m3_dinov2_fp32_s0`) | 0.0623 | 26/30 = 0.867 | [0.70, 0.95] | 2, 9, 10, 14 |
 
 - The three predictors are equally good by validation loss (same validation slices for all, fp32).
-- **These are LENIENT rates.** Under STRICT, `m3_dinov2_bf16_s0` drops to 24/30 (section 1). The fp32 model was not run STRICT.
+- **These are LENIENT rates.** Under STRICT, `m3_dinov2_bf16_s0` drops to 24/30 and
+  `m3_dinov2_fp32_s0` to 23/30 (section 1).
 - bf16 trains about three times faster than fp32 here (3.7 against 1.3 steps/s, 9.4 against 27 hours). The success rates
   do not differ detectably (2 of 30 episodes, exact McNemar p = 0.5).
 - One training seed per model.
@@ -81,7 +86,7 @@ because the two feature spaces are scaled differently.
 | one CEM step | 12.8 s | 5.7 s |
 | 30 episodes LENIENT, `m3_dinov2_bf16_s0` | 1 h 44 min | 49 min |
 | 30 episodes LENIENT, published weights | not recorded | 36 min |
-| 30 episodes STRICT, published weights / `m3_dinov2_bf16_s0` | not run | 98 min / 131 min |
+| 30 episodes STRICT, published weights / `m3_dinov2_bf16_s0` / `m3_dinov2_fp32_s0` | not run | 98 / 131 / 142 min |
 | peak memory allocated, DINOv2 / SigLIP | 7.8 / 8.1 GB | 7.8 to 8.0 / 8.2 GB |
 | predictor training, bf16 / fp32 | 3.2 / 5.1 GB | not run |
 
